@@ -40,6 +40,6 @@ Cubre el flujo completo con datos limpios: normalización de formato, separació
 ## Comprobación
 
 ```bash
-python3 scripts/proveedores.py --autotest    # debe imprimir "AUTOTEST OK — 6 comprobaciones"
+python3 scripts/proveedores.py --autotest    # debe imprimir "AUTOTEST OK — 7 comprobaciones"
 python3 scripts/proveedores.py --ejemplo > datos.json && python3 scripts/proveedores.py datos.json
 ```

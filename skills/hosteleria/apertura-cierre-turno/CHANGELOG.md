@@ -1,5 +1,12 @@
 # CHANGELOG — apertura-cierre-turno
 
+## [1.2.0] — 2026-12-24
+
+MENOR · moneda y rango en `scripts/coste_rotacion.py`:
+- El resultado se imprime en la moneda declarada (`--moneda`, EUR por defecto). Con otra moneda el script se detiene si no se pasa `--coste-reposicion`.
+- Una tasa fuera de 0-3 (por ejemplo 80 en vez de 0.80) se rechaza.
+- Ayuda y etiquetas corregidas: la tasa por defecto es 0.638, España 2026.
+
 ## [1.1.2] — 2026-09-15
 
 **Atribución del umbral CERRADA**, y tres defectos de distribución que el validador destapó al

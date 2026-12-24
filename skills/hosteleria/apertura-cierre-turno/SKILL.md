@@ -16,7 +16,7 @@ description: >-
 license: Propietaria. Copyright 2026 Sergio Berriozábal Serrano. Uso comercial sin derecho de redistribución. Ver LICENSE.txt.
 compatibility: Agent Skills — estándar abierto (agentskills.io). Sin dependencias de un motor concreto.
 metadata:
-  version: 1.1.2
+  version: "1.2.0"
   author: FORJA
   linea: hosteleria
   peldaño: P1
@@ -226,6 +226,6 @@ Ver `ANEXO-A-ficha-comercial.md`.
 
 ## Versión
 
-v1.1.1 — ver `CHANGELOG.md`. La versión declarada aquí, en el frontmatter, en
+v1.2.0 — ver `CHANGELOG.md`. La versión declarada aquí, en el frontmatter, en
 `metadata.json`, en `LICENSE.txt` y en el Anexo A es siempre la misma cifra: si
 divergen, la entrega no sale de fábrica.

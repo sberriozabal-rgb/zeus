@@ -1,5 +1,11 @@
 # CHANGELOG — escandallo-ingenieria-menu
 
+## [1.2.0] — 2026-12-24
+
+MENOR · paradas duras en el script, sin cambiar el método:
+- `precio_kg`, `gramos_en_plato` y `precio_carta` son obligatorios: si faltan, el script se detiene. Antes valían 0 en silencio.
+- `iva_defecto` ya no vale 0.10 por defecto: hay que declararlo o poner `iva` en cada plato.
+
 Formato: `[versión] — fecha`. Tipo de cambio y motivo, siempre.
 MAYOR cambia el protocolo (quien usaba la anterior debe releer) · MENOR añade capacidad sin
 romper nada · PARCHE corrige referencias, ejemplos o redacción.

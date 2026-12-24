@@ -16,7 +16,7 @@ description: >-
 license: Propietaria. Copyright 2026 Sergio Berriozábal Serrano. Uso comercial sin derecho de redistribución. Ver LICENSE.txt.
 compatibility: Requiere Python 3.9+ para ejecutar scripts/proveedores.py. Sin dependencias externas.
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   sector: "hosteleria-restauracion"
   entregable: "informe-control-compras"
   enlaza_con: "escandallo-ingenieria-menu"
@@ -118,6 +118,9 @@ Lo que el usuario aporta, en cualquier combinación, y lo que se hace si falta:
   precio de albarán sin IVA (que es lo habitual) y se declara. Si hay sospecha de mezcla, la
   línea se marca "IVA por confirmar" en vez de descontarse a ojo: descontar un 10% donde
   tocaba 4% mueve la comparación casi seis puntos.
+  El script lo lista en `supuesto_sin_impuesto` y **se detiene en la línea** que dice llevar IVA sin
+  decir la tasa. Dos precios separados más de 30 días (o de meses distintos en familia de temporada)
+  no suman al ahorro: salen en `comparativas_fuera_del_total`.
 - **Carta o salida de `escandallo-ingenieria-menu`** (opcional) — sin ella no hay apartado 5
   (impacto en la carta) y se dice; con ella, cada subida se cruza con los platos que usan
   ese producto.

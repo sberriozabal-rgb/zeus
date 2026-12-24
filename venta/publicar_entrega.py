@@ -216,4 +216,9 @@ if __name__ == "__main__":
         remoto = args[args.index("--remote") + 1]
     construir()
     if "--push" in args:
+        # El repositorio de entrega lleva desde dic-2026 una tanda que no sale de aquí
+        # (zips/, portadas/, catalogo.json y once productos). Regenerarlo entero la borraría.
+        if "--borrar-tanda-diciembre" not in args:
+            sys.exit("PARADO: esta opción sobrescribe zeus-entrega y borraría la tanda de diciembre. "
+                     "Trabaja allí en una rama, o añade --borrar-tanda-diciembre si es lo que quieres.")
         empujar(remoto)

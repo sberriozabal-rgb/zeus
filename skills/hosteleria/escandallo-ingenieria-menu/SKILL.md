@@ -16,7 +16,7 @@ description: >-
 license: Propietaria. Copyright 2026 Sergio Berriozábal Serrano. Uso comercial sin derecho de redistribución. Ver LICENSE.txt.
 compatibility: Requiere Python 3.9+ para ejecutar scripts/escandallo.py. Sin dependencias externas.
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   sector: "hosteleria-restauracion"
   entregable: "informe-ingenieria-menu"
 ---
@@ -72,7 +72,7 @@ Orden de ataque en un caballo de batalla, y en este orden: (1) rendimiento y por
 
 Lo que el usuario aporta, en cualquier combinación, y lo que se hace si falta:
 
-- **Carta con precios de venta** (con IVA incluido, que es como está escrita) y el tipo de IVA aplicable — sin esto no hay análisis. Si falta el tipo de IVA, se usa 10% en España (tipo reducido de hostelería) o 16% en México, se declara el supuesto y se avisa de que un error de tipo mueve el food cost casi seis puntos.
+- **Carta con precios de venta** (con IVA incluido, que es como está escrita) y el tipo de IVA aplicable — sin esto no hay análisis. Si falta el tipo de IVA, **se pregunta y no se supone**: el script se detiene sin `iva_defecto` (0 si el precio ya es neto), porque un error de tipo mueve el food cost casi seis puntos.
 - **Ventas por plato del periodo** (export del POS, número de unidades) — si falta, se calculan costes y márgenes unitarios pero **no** se clasifica la matriz, porque sin unidades no hay eje de popularidad. Se dice en el informe en vez de repartir ventas a ojo.
 - **Recetas con gramajes** por plato — si faltan las de algunos platos, se analizan solo los que sí las tienen y se lista aparte qué platos quedaron fuera. Nunca se estima un gramaje que el cliente no ha dado.
 - **Precios de compra** por kg/L/ud de cada ingrediente (albarán, sin IVA) — si falta el de un ingrediente, ese plato queda fuera del cálculo y se declara; un precio inventado contamina el margen de toda la carta.
@@ -103,7 +103,7 @@ Los rangos de food cost sano por tipología (25-30% QSR, 28-35% casual, 35-42% c
 
 1. **Entrada: carta, ventas y datos de inventario → Acción: calcular food cost teórico y real y su desviación, y clasificarla en la tabla de tres bandas → Salida: una línea de diagnóstico que dice si el problema es de carta o de control → Si falta el dato: sin inventarios se trabaja sobre teórico y el informe abre con "análisis sin contraste", que es lo que imprime el script.**
 
-2. **Entrada: precios de carta → Acción: pasarlos a base imponible con el tipo de IVA del país y del servicio → Salida: precio neto por plato → Si falta el dato: usar 10% (España) o 16% (México), declararlo en supuestos y avisar de que el error de tipo desplaza el food cost casi seis puntos.**
+2. **Entrada: precios de carta → Acción: pasarlos a base imponible con el tipo de IVA del país y del servicio → Salida: precio neto por plato → Si falta el dato: se pide; el script no corre sin `iva_defecto` ni con un `precio_kg`, `gramos_en_plato` o `precio_carta` vacío, porque un cero rellenado en silencio da un coste falso.**
 
 3. **Entrada: recetas con gramajes y precios de compra → Acción: calcular el coste de cada ingrediente aplicando rendimiento de limpieza y merma de cocción con `scripts/escandallo.py`, y sumar después las capas que no están en la receta (mesa, cocción, bases, envase de reparto y merma de servicio) como porcentaje declarado por plato → Salida: coste total por plato, con el coste por kg neto de cada ingrediente visible → Si falta el rendimiento: usar el rango de `references/rendimientos-y-umbrales.md` y marcar el plato como estimado; si falta un precio de compra, dejar el plato fuera y listarlo; si faltan las capas, usar 5-8% en sala y declararlo, y en reparto no estimar sino pedir el desglose de envase y comisión de plataforma, porque cambia el signo del plato.**
 
