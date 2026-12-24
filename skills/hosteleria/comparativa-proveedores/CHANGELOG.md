@@ -1,5 +1,11 @@
 # Changelog — comparativa-proveedores
 
+## [1.2.0] — 2026-12-24
+
+MENOR · paradas duras en el script:
+- Una línea con `precio_lleva_iva: true` y sin `iva_pct`, o sin `precio`, se descarta con error en vez de contar como cero.
+- El ahorro total solo suma comparativas de la misma foto: con fecha, separadas 30 días o menos y, en familia de temporada, del mismo mes. Las demás salen aparte con su motivo.
+
 ## [1.1.1] — 2026-09-15
 
 **Parche de conformidad con la rúbrica.** De 18/20 a 20/20 mecánico (19/20 declarado: el punto 19, URLs verificadas una a una, no se reconfirmó). Procedimiento consolidado de 10 a 8 pasos: 4+5 (detectar la subida contra el umbral del 8 % y etiquetarla estacional o estructural) y 8+9 (impacto en euros por volumen y sobrecoste por ración vía escandallo). Ninguna rama "si falta el dato" se pierde. Literal "Supuestos de esta versión" en el apartado 7 de la plantilla de salida. El contenido de oficio no cambia.

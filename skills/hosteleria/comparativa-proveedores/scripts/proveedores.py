@@ -97,13 +97,21 @@ def _sin_iva(precio, iva_pct, precio_lleva_iva):
 def _precio_por_base(linea):
     """€ por unidad base, sin IVA, para una línea de compra."""
     base, factor_total = _norm_unidad(linea.get("unidad"), linea.get("formato"))
+    if linea.get("precio") in (None, ""):
+        raise ValueError("falta precio: la linea no entra; un precio vacio no es cero")
     precio = float(linea["precio"])
-    iva = float(linea.get("iva_pct", 0.0))
     lleva_iva = bool(linea.get("precio_lleva_iva", False))
+    if lleva_iva and linea.get("iva_pct") in (None, ""):
+        raise ValueError("precio_lleva_iva sin iva_pct: no se descuenta un impuesto "
+                         "que no se conoce; declara la tasa del documento")
+    iva = float(linea.get("iva_pct", 0.0) or 0.0)
     precio_neto = _sin_iva(precio, iva, lleva_iva)
     if factor_total <= 0:
         raise ValueError(f"Formato con factor no positivo en {linea}")
     return round(precio_neto / factor_total, 6), base
+
+
+MAX_DIAS_COMPARABLES = 30  # criterio de la skill, no norma: dos cotizaciones de mas de un mes no son la misma foto
 
 
 def _parse_fecha(f):
@@ -159,10 +167,12 @@ def analizar(datos):
             "proveedor": ln.get("proveedor", "sin-nombre").strip(),
             "precio_base": pxb,
             "fecha": _parse_fecha(ln.get("fecha")),
+            "base_iva_declarada": "precio_lleva_iva" in ln,
             "consumo_mes": float(ln.get("consumo_mes_base", 0) or 0),
             "raw": ln,
         })
 
+    sin_base_iva = set()  # productos comparados sin declarar si el precio lleva impuesto
     alertas = []       # subidas del mismo proveedor en el tiempo
     comparativas = []  # mismo producto, distinto proveedor, hoy
     formato_sospechoso = []
@@ -192,6 +202,18 @@ def analizar(datos):
             dif_pct = ((caro["precio_base"] - barato["precio_base"])
                        / barato["precio_base"] * 100.0) if barato["precio_base"] else 0
             ahorro_mes = (caro["precio_base"] - barato["precio_base"]) * consumo
+            # Dos precios solo se comparan si son de la misma foto: con fecha,
+            # separados <= 30 dias y, en familia volatil, del mismo mes.
+            motivo = None
+            fb, fc = barato["fecha"], caro["fecha"]
+            if fb is None or fc is None:
+                motivo = "precio sin fecha"
+            elif abs((fb - fc).days) > MAX_DIAS_COMPARABLES:
+                motivo = f"fechas separadas {abs((fb - fc).days)} dias ({fb} y {fc})"
+            elif es_volatil and (fb.year, fb.month) != (fc.year, fc.month):
+                motivo = f"familia de temporada con precios de meses distintos ({fb} y {fc})"
+            if not (barato["base_iva_declarada"] and caro["base_iva_declarada"]):
+                sin_base_iva.add(p["nombre"])
             comparativas.append({
                 "producto": p["nombre"],
                 "base": p["base"],
@@ -203,6 +225,8 @@ def analizar(datos):
                 "consumo_mes_base": consumo,
                 "ahorro_mes_eur": round(ahorro_mes, 2),
                 "ahorro_ano_eur": round(ahorro_mes * 12, 2),
+                "comparable": motivo is None,
+                "motivo_no_comparable": motivo,
             })
 
         # --- Alerta de subidas (mismo proveedor, dos fechas)
@@ -295,7 +319,8 @@ def analizar(datos):
         impacto_carta.sort(key=lambda x: x["sobrecoste_ano_eur"], reverse=True)
 
     # --- Totales
-    total_ahorro_cambio = round(sum(c["ahorro_ano_eur"] for c in comparativas), 2)
+    # Solo suman las comparativas de la misma foto; las demas se listan aparte.
+    total_ahorro_cambio = round(sum(c["ahorro_ano_eur"] for c in comparativas if c["comparable"]), 2)
     total_impacto_subidas = round(
         sum(a["impacto_ano_eur"] for a in alertas if not a["estacional"]), 2)
     total_impacto_carta = round(
@@ -307,6 +332,11 @@ def analizar(datos):
         "impacto_en_carta": impacto_carta,
         "formato_encubierto": formato_sospechoso,
         "errores_datos": errores,
+        "comparativas_fuera_del_total": [
+            f"{c['producto']}: {c['motivo_no_comparable']}" for c in comparativas if not c["comparable"]],
+        "supuesto_sin_impuesto": sorted(
+            f"{n}: no declara precio_lleva_iva; se ha tomado como precio SIN impuesto. Confirmalo con el documento"
+            for n in sin_base_iva),
         "totales": {
             "ahorro_anual_si_cambio_al_barato_eur": total_ahorro_cambio,
             "impacto_anual_subidas_no_estacionales_eur": total_impacto_subidas,
@@ -349,6 +379,10 @@ def verificar(res):
     if res["errores_datos"]:
         avisos.append(f"{len(res['errores_datos'])} línea(s) descartadas por datos "
                       f"incoherentes: no entran en el análisis.")
+    for x in res.get("comparativas_fuera_del_total", []):
+        avisos.append(f"Fuera del total de ahorro — {x}: pide cotizaciones de la misma semana.")
+    for x in res.get("supuesto_sin_impuesto", []):
+        avisos.append(x)
     return avisos
 
 
@@ -423,7 +457,18 @@ def _autotest():
     assert abs(ic["sobrecoste_unidad_eur"] - 0.80) < 0.01, ic["sobrecoste_unidad_eur"]
     assert abs(ic["sobrecoste_ano_eur"] - 1152.0) < 1.0, ic["sobrecoste_ano_eur"]
 
-    print("AUTOTEST OK — 6 comprobaciones aritméticas pasadas")
+    # 7) Paradas duras: lleva IVA sin tasa, precio vacio, fechas que no son la misma foto
+    r7 = analizar({"lineas": [
+        {"producto": "X", "proveedor": "A", "unidad": "kg", "precio": 116, "precio_lleva_iva": True},
+        {"producto": "Y", "proveedor": "A", "unidad": "kg"},
+        {"producto": "Z", "proveedor": "A", "unidad": "kg", "precio": 10, "fecha": "2026-01-01",
+         "consumo_mes_base": 10, "precio_lleva_iva": False},
+        {"producto": "Z", "proveedor": "B", "unidad": "kg", "precio": 12, "fecha": "2026-06-01",
+         "consumo_mes_base": 10, "precio_lleva_iva": False}]})
+    assert len(r7["errores_datos"]) == 2, r7["errores_datos"]
+    assert r7["totales"]["ahorro_anual_si_cambio_al_barato_eur"] == 0, "Z no es la misma foto"
+    assert r7["comparativas_fuera_del_total"], "Z debe salir fuera del total"
+    print("AUTOTEST OK — 7 comprobaciones pasadas (6 aritméticas y 1 de paradas duras)")
     return ok
 
 

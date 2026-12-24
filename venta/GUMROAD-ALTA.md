@@ -1,5 +1,9 @@
 # Hoja de alta en Gumroad — lista para pegar
 
+> **24-dic-2026.** La tienda conectada es <https://sberriozabal.gumroad.com>, no `cabina.gumroad.com`, y a
+> esa fecha no tenía ninguna de estas skills dadas de alta. Los once productos nuevos, el orden de
+> subida y los canales están en [`PLAN-DICIEMBRE-2026.md`](PLAN-DICIEMBRE-2026.md).
+
 **Canal decidido el 15-sep-2026** (FORJA v1.1.0, decisión 8 de
 [`../catalogo/DECISIONES.md`](../catalogo/DECISIONES.md)). Sustituye a
 [`POLAR-CONFIGURACION.md`](POLAR-CONFIGURACION.md), que se conserva como historial.

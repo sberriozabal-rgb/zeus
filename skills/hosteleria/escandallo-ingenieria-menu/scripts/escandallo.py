@@ -22,6 +22,14 @@ from typing import Any, Dict, List
 UMBRAL_POPULARIDAD = 0.70
 
 
+def _req(d: Dict[str, Any], campo: str, plato: str) -> float:
+    """Campo obligatorio: si falta o esta vacio, el escandallo se detiene. Nunca se rellena con 0."""
+    if campo not in d or d[campo] in (None, ""):
+        raise SystemExit(f"ALTO en '{plato}': falta '{campo}'. Un escandallo con ese dato a 0 "
+                         f"da un coste falso; consigue el dato (con fuente y fecha) y vuelve a correrlo")
+    return _num(d[campo], campo, plato)
+
+
 def _num(valor: Any, campo: str, plato: str) -> float:
     try:
         return float(valor)
@@ -32,8 +40,8 @@ def _num(valor: Any, campo: str, plato: str) -> float:
 def coste_ingrediente(ing: Dict[str, Any], plato: str) -> Dict[str, Any]:
     """Coste de un ingrediente a partir de peso neto en plato y rendimientos."""
     nombre = ing.get("nombre", "(sin nombre)")
-    precio_kg = _num(ing.get("precio_kg", 0), "precio_kg", plato)
-    gramos = _num(ing.get("gramos_en_plato", 0), "gramos_en_plato", plato)
+    precio_kg = _req(ing, "precio_kg", f"{plato} / {nombre}")
+    gramos = _req(ing, "gramos_en_plato", f"{plato} / {nombre}")
 
     # rendimiento de limpieza: fraccion del producto comprado que llega al plato
     rendimiento = _num(ing.get("rendimiento", 1.0), "rendimiento", plato)
@@ -67,8 +75,16 @@ def coste_ingrediente(ing: Dict[str, Any], plato: str) -> Dict[str, Any]:
 
 def analizar_plato(plato: Dict[str, Any], iva_defecto: float) -> Dict[str, Any]:
     nombre = plato.get("nombre", "(sin nombre)")
-    precio_carta = _num(plato.get("precio_carta", 0), "precio_carta", nombre)
-    iva = _num(plato.get("iva", iva_defecto), "iva", nombre)
+    precio_carta = _req(plato, "precio_carta", nombre)
+    if "iva" in plato and plato["iva"] not in (None, ""):
+        iva = _num(plato["iva"], "iva", nombre)
+    elif iva_defecto is None:
+        raise SystemExit(f"ALTO en '{nombre}': no se sabe si el precio de carta lleva impuesto. "
+                         f"Declara 'iva_defecto' en el archivo (0 si el precio ya es neto) o 'iva' en el plato")
+    else:
+        iva = iva_defecto
+    if not 0 <= iva < 1:
+        raise SystemExit(f"ERROR en '{nombre}': iva debe ser una fraccion entre 0 y 0.99 (recibido {iva})")
     unidades = _num(plato.get("unidades_vendidas", 0), "unidades_vendidas", nombre)
 
     # El precio de carta lleva IVA incluido; el escandallo va sobre base imponible.
@@ -165,7 +181,8 @@ def alertas(p: Dict[str, Any]) -> List[str]:
 
 
 def informe(datos: Dict[str, Any]) -> Dict[str, Any]:
-    iva_defecto = float(datos.get("iva_defecto", 0.10))
+    # Sin valor por defecto en silencio: la tasa depende del pais y del producto.
+    iva_defecto = float(datos["iva_defecto"]) if datos.get("iva_defecto") not in (None, "") else None
     platos = [analizar_plato(p, iva_defecto) for p in datos.get("platos", [])]
     if not platos:
         raise SystemExit("ERROR: no hay platos en el archivo de entrada.")

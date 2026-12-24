@@ -10,7 +10,7 @@ Uso:
     python3 coste_rotacion.py --autotest
 
 No estima food cost ni ventas. Solo coste de personal y de la falta de
-procedimiento escrito. Trabaja en EUR.
+procedimiento escrito. La tabla interna está en EUR; otra moneda exige --coste-reposicion.
 
 CIFRAS POR DEFECTO — atribucion cerrada 15-sep-2026, ver references/FUENTES.md.
   Todas [SIN TAMANO DE MUESTRA PUBLICADO]: se citan con el nombre de su autor.
@@ -62,7 +62,7 @@ MULTIPLICADOR_SALARIO_MX = (2, 3)  # CANIRAC via La Jornada 2024 (FUENTES.md #7)
 REDUCCION_ERRORES_ONBOARDING_RANGO = (0.15, 0.30)
 
 
-def coste_anual_rotacion(plantilla_por_puesto, tasa_rotacion):
+def coste_anual_rotacion(plantilla_por_puesto, tasa_rotacion, costes=None):
     """
     plantilla_por_puesto: dict {"sala": 5, "cocina": 4, "encargado": 1}
     tasa_rotacion: float, ej. 0.796
@@ -70,19 +70,22 @@ def coste_anual_rotacion(plantilla_por_puesto, tasa_rotacion):
     Devuelve coste anual esperado por rotación, desglosado por puesto.
     Fórmula: plantilla × tasa_rotación × coste_reposición_puesto.
     """
+    costes = costes or COSTE_REPOSICION_EUR
+    if not 0 < tasa_rotacion <= 3:
+        raise ValueError(f"tasa de rotacion {tasa_rotacion} fuera de rango (0-3, en fraccion: 0.80 = 80 %)")
     resultado = {}
     total = 0.0
     for puesto, n in plantilla_por_puesto.items():
-        if puesto not in COSTE_REPOSICION_USD:
+        if puesto not in costes:
             raise ValueError(
                 f"Puesto desconocido: {puesto!r}. Usa sala, cocina o encargado."
             )
         bajas_esperadas = n * tasa_rotacion
-        coste = bajas_esperadas * COSTE_REPOSICION_USD[puesto]
+        coste = bajas_esperadas * costes[puesto]
         resultado[puesto] = {
             "plantilla": n,
             "bajas_esperadas_año": round(bajas_esperadas, 2),
-            "coste_reposicion_unitario_usd": COSTE_REPOSICION_USD[puesto],
+            "coste_reposicion_unitario_usd": costes[puesto],  # nombre heredado: va en la moneda declarada
             "coste_anual_usd": round(coste, 2),
         }
         total += coste
@@ -171,6 +174,18 @@ def autotest():
         f"{total_real} vs {total_sectorial}",
     ))
 
+    # 7. Tasa pasada como porcentaje (80 en vez de 0.80) se rechaza, no se multiplica por 80
+    fallo_tasa = False
+    try:
+        coste_anual_rotacion({"sala": 1}, 80)
+    except ValueError:
+        fallo_tasa = True
+    checks.append(("tasa 80 (porcentaje) se rechaza", fallo_tasa, "debe pedir 0.80"))
+
+    # 8. Coste de reposición propio sustituye a la tabla EUR
+    _, t_propio = coste_anual_rotacion({"sala": 2}, 1.0, {"sala": 30000})
+    checks.append(("coste propio se usa", t_propio == 60000.0, f"{t_propio}"))
+
     ok = all(c[1] for c in checks)
     print("AUTOTEST coste_rotacion.py")
     for nombre, resultado, detalle in checks:
@@ -184,7 +199,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plantilla", type=str, help="Formato: sala:5,cocina:4,encargado:1")
     ap.add_argument("--bajas-año", type=float, default=None,
-                     help="Tasa de rotación real del cliente (0-1). Si no se da, usa la sectorial 0.796 [A VALIDAR para ESTE cliente].")
+                     help="Tasa de rotación real del cliente en fracción (0.80 = 80 %%). Si no se da, usa la sectorial de España 0.638 [A VALIDAR para ESTE cliente].")
+    ap.add_argument("--moneda", default="EUR",
+                     help="Moneda del resultado. La tabla de reposición interna está en EUR; con otra moneda hay que pasar --coste-reposicion.")
+    ap.add_argument("--coste-reposicion", type=str, default=None,
+                     help="Coste real de reponer cada puesto en la moneda declarada: sala:N,cocina:N,encargado:N.")
     ap.add_argument("--json", action="store_true", help="Salida en JSON en vez de texto.")
     ap.add_argument("--autotest", action="store_true", help="Ejecuta la batería de autocomprobación y sale.")
     args = ap.parse_args()
@@ -202,16 +221,34 @@ def main():
             print(f"Falta la cifra de plantilla para {k!r}. Formato: {k}:N", file=sys.stderr)
             sys.exit(2)
 
+    costes = None
+    if args.coste_reposicion:
+        costes = {k: float(v) for k, v in (x.split(":") for x in args.coste_reposicion.split(","))}
+    elif args.moneda.upper() != "EUR":
+        print(f"ALTO: la tabla de reposición está en EUR y pides {args.moneda}. Pasa --coste-reposicion "
+              f"con el coste del local (en México: 2 a 3 veces el salario del puesto [A VALIDAR]).", file=sys.stderr)
+        sys.exit(2)
+    if args.bajas_año is None and args.moneda.upper() != "EUR":
+        print("AVISO: la tasa sectorial por defecto es de España; para México pasa --bajas-año "
+              f"(referencia CANIRAC 80-120 % [A VALIDAR]).", file=sys.stderr)
     tasa = args.bajas_año if args.bajas_año is not None else TASA_ROTACION_SECTORIAL
-    fuente_tasa = "dato real del cliente" if args.bajas_año is not None else "referencia sectorial 7shifts n=511 [A VALIDAR para este cliente]"
+    fuente_tasa = "dato real del cliente" if args.bajas_año is not None else "referencia sectorial España 2026, prensa sectorial [A VALIDAR para este cliente]"
+    fuente_coste = "coste real declarado" if costes else "tabla EUR Linkers/Synergie 2026, reparto por puesto criterio de la casa [A VALIDAR]"
+    mon = args.moneda
 
-    detalle, total = coste_anual_rotacion(plantilla, tasa)
+    try:
+        detalle, total = coste_anual_rotacion(plantilla, tasa, costes)
+    except ValueError as e:
+        print(f"ALTO: {e}", file=sys.stderr)
+        sys.exit(2)
     ahorro = ahorro_potencial_checklist(total)
 
     if args.json:
         print(json.dumps({
             "tasa_rotacion_usada": tasa,
             "fuente_tasa": fuente_tasa,
+            "moneda": mon,
+            "fuente_coste_reposicion": fuente_coste,
             "detalle_por_puesto": detalle,
             "coste_anual_total_usd": total,
             "ahorro_potencial_checklist": ahorro,
@@ -221,12 +258,12 @@ def main():
         print()
         for puesto, d in detalle.items():
             print(f"  {puesto}: plantilla {d['plantilla']}, bajas esperadas/año {d['bajas_esperadas_año']}, "
-                  f"coste unitario {d['coste_reposicion_unitario_usd']} $ -> {d['coste_anual_usd']} $/año")
+                  f"coste unitario {d['coste_reposicion_unitario_usd']} {mon} -> {d['coste_anual_usd']} {mon}/año")
         print()
-        print(f"COSTE ANUAL TOTAL DE ROTACIÓN: {total} $ (referencia USD, convertir si el cliente opera en otra moneda)")
+        print(f"COSTE ANUAL TOTAL DE ROTACIÓN: {total} {mon} · coste de reposición: {fuente_coste}")
         print()
         print(f"Ahorro potencial atribuible a checklist formal con criterio de 'hecho': "
-              f"{ahorro['rango_bajo_usd']}–{ahorro['rango_alto_usd']} $/año")
+              f"{ahorro['rango_bajo_usd']}–{ahorro['rango_alto_usd']} {mon}/año")
         print(f"  Supuesto: {ahorro['supuesto']}")
 
 
