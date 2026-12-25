@@ -35,8 +35,8 @@ productos y su orden, en [`venta/PLAN-DICIEMBRE-2026.md`](venta/PLAN-DICIEMBRE-2
 | Línea | Skills | Motor | Precio |
 |---|---|---|---|
 | **Hostelería** | 7 | B · instalación presencial | **4.900 €** completa (7 skills) / **2.500 €** esencial (3) ✅ |
-| **CABINA** (DJ) | 6 | A · catálogo | **49 € suelta / 249 € completa** ✅ cerrado |
-| **Neutra / B2B** | 4 | A · catálogo | **49–79 €** · pack 89 € ✅ |
+| **CABINA** (DJ) | 6 | A · catálogo | **19 € suelta / 59 € completa** ✅ cerrado |
+| **Neutra / B2B** | 4 | A · catálogo | **19–39 €** · pack 35 € ✅ |
 
 - [`catalogo/PRECIOS.md`](catalogo/PRECIOS.md) — tarifa propuesta con anclas de mercado y canal de cobro.
 - [`catalogo/ESTADO-GATES.md`](catalogo/ESTADO-GATES.md) — matriz G1–G5 y riesgos abiertos.

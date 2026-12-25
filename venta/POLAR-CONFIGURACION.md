@@ -1,5 +1,7 @@
 # Configuración de Polar — caída de Gumroad, con repositorio de entrega propio
 
+> **Tarifa vigente desde el 25-dic-2026:** precios de mercado, pedidos por el titular. La tabla está en [`PLAN-DICIEMBRE-2026.md`](PLAN-DICIEMBRE-2026.md). Las cifras de abajo son las anteriores y se conservan como registro. Las instalaciones presenciales (2.500 € y 4.900 €) no cambian.
+
 > **Canal vigente: Gumroad** (decisión 8 de [`../catalogo/DECISIONES.md`](../catalogo/DECISIONES.md));
 > la hoja de alta es [`GUMROAD-ALTA.md`](GUMROAD-ALTA.md). Polar es la caída si Gumroad no paga a
 > México, y **desde el 16-sep-2026 tiene su repositorio de entrega listo** (decisión 13):

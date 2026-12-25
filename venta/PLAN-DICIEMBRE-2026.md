@@ -1,5 +1,40 @@
 # Plan de venta · diciembre de 2026
 
+## Tarifa vigente · 25-dic-2026
+
+Precios de mercado, pedidos por el titular. Referencia: skills y packs a la venta en Gumroad consultados ese día,
+de 4 a 97 USD la suelta y de 17 a 79 USD el pack. Sustituyen a cualquier otra cifra de este documento.
+
+| Producto | Precio |
+|---|---|
+| Plan de cobro de facturas vencidas · skill para Claude | 39 € |
+| Pack Contexto · ordena y respalda tus proyectos de Claude (2 skills) | 35 € |
+| Fábrica de skills · 8 skills para crear, revisar y empaquetar skills de Claude | 49 € |
+| Prompt Creator · crea y puntúa tus prompts, en español e inglés (2 skills) | 19 € |
+| Control del local · 4 skills para restaurantes: inventario, caja, reservas y bodega | 49 € |
+| Cabina completa · 6 skills de Claude para DJ | 59 € |
+| Project Maker Magic · plugin de Claude para montar un proyecto de cero | 39 € |
+| De PDF a audiolibro · skill para autores que graban su libro | 29 € |
+| Informe ejecutivo verificado · skill para Claude | 29 € |
+| Escritura verificada · skill para artículos, perfiles y discursos | 19 € |
+| Inventario y mermas para restaurantes · skill para Claude | 24 € |
+| Cierre de caja y descuadres · skill para restaurantes | 24 € |
+| Control de no-shows para restaurantes · skill para Claude | 24 € |
+| Carta de vinos y rotación de bodega · skill para restaurantes | 24 € |
+| Productividad de personal por turno · skill para restaurantes | 29 € |
+| Reporte semanal de competencia · skill para Claude | 24 € |
+| Respaldo cifrado de proyectos de Claude · skill | 19 € |
+| Compilador de contexto · ordena la carpeta de tu proyecto con Claude | 24 € |
+| Cabina Core · 3 skills de Claude para DJ: biblioteca, set y parte | 39 € |
+| Cabina Eventos · 2 skills para DJ de bodas: peticiones y contrato | 29 € |
+| Auditoría de biblioteca rekordbox · skill para DJ | 19 € |
+| Parte de bolo · skill para DJ que analiza tu sesión | 19 € |
+| Set por encargo · skill para DJ que ordena tu set | 19 € |
+| Peticiones a repertorio · skill para DJ de bodas y eventos | 19 € |
+| Presupuesto y contrato para DJ de eventos · skill para Claude | 19 € |
+| Demo a sello · skill para productores de electrónica | 19 € |
+| Kit de operación · Excel de 12 hojas para restaurantes | 29 € |
+
 Corte: 24-dic-2026. Sustituye el orden de lanzamiento y el dato de la tienda de los documentos de
 septiembre y octubre. La tarifa ratificada no cambia.
 

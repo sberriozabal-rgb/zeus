@@ -1,5 +1,7 @@
 # Hoja de alta en Gumroad — lista para pegar
 
+> **Tarifa vigente desde el 25-dic-2026:** precios de mercado, pedidos por el titular. La tabla está en [`PLAN-DICIEMBRE-2026.md`](PLAN-DICIEMBRE-2026.md). Las cifras de abajo son las anteriores y se conservan como registro. Las instalaciones presenciales (2.500 € y 4.900 €) no cambian.
+
 > **24-dic-2026.** La tienda conectada es <https://sberriozabal.gumroad.com>, no `cabina.gumroad.com`, y a
 > esa fecha no tenía ninguna de estas skills dadas de alta. Los once productos nuevos, el orden de
 > subida y los canales están en [`PLAN-DICIEMBRE-2026.md`](PLAN-DICIEMBRE-2026.md).

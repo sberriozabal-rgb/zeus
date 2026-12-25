@@ -1,5 +1,7 @@
 # Tarifa — CERRADA el 15-sep-2026
 
+> **Tarifa vigente desde el 25-dic-2026:** precios de mercado, pedidos por el titular. La tabla está en [`PLAN-DICIEMBRE-2026.md`](../venta/PLAN-DICIEMBRE-2026.md). Las cifras de abajo son las anteriores y se conservan como registro. Las instalaciones presenciales (2.500 € y 4.900 €) no cambian.
+
 Todas las cifras están **ratificadas**. Ya no llevan `[A VALIDAR]`: el gate **G3 está levantado
 en las 17 piezas**. Decisiones y su razón en [`DECISIONES.md`](DECISIONES.md).
 

@@ -89,7 +89,7 @@ nombre y al mismo precio. Precios en EUR si Gumroad lo admite; si solo USD, la m
 |---|---|---|---|---|
 | Instalación Esencial | 3 | 2.500 € | `OFERTA-HOSTELERIA.md` §1 | Stripe México o transferencia |
 | Instalación Completa | 7 | 4.900 € | `OFERTA-HOSTELERIA.md` §2 | Stripe México o transferencia · anexo de inocuidad firmado antes de entregar `receta-estandar` |
-| `productividad-personal-turno` suelta | 1 | 199 € | `GUMROAD-ALTA.md` bloque 6 | Gumroad |
+| `productividad-personal-turno` suelta | 1 | 29 € | `GUMROAD-ALTA.md` bloque 6 | Gumroad |
 
 ## 5 · Lo que se corrigió el 16-sep-2026 para que todo diga lo mismo
 

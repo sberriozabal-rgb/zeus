@@ -14,7 +14,7 @@ la decisión 11 (`../catalogo/DECISIONES.md`): 7 skills, `receta-estandar` dentr
 |---|---|---|---|
 | **Instalación Esencial** | 3 | **2.500 €** | Stripe México (pesos) o transferencia |
 | **Instalación Completa** | 7 | **4.900 €** | Stripe México (pesos) o transferencia |
-| **Productividad de personal por turno**, suelta | 1 | **199 €** | Gumroad (`productividad-personal-turno`) |
+| **Productividad de personal por turno**, suelta | 1 | **29 €** | Gumroad (`productividad-personal-turno`) |
 
 Precio sin impuestos. En México se factura en pesos al tipo de cambio del día de la factura. Ante
 negociación se quita alcance, jamás se baja el precio: si la Completa baja a 3.500 € una vez, ya
@@ -169,7 +169,7 @@ cocina delante.
 
 ---
 
-## 3 · Productividad de personal por turno, suelta · 199 €
+## 3 · Productividad de personal por turno, suelta · 29 €
 
 Es la única pieza de hostelería con precio suelto, y se vende por Gumroad: ficha completa en
 `GUMROAD-ALTA.md`, bloque 6 (`productividad-personal-turno`). El comprador se instala la skill

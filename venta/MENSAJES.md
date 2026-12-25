@@ -11,15 +11,15 @@ sin fuente: si los tocas, mantén las dos reglas.
 
 > Llevo años arreglando lo mismo antes de cada bolo, así que lo he convertido en herramientas.
 >
-> **Auditoría de biblioteca** (49 €) — te dice qué tracks te van a fallar el sábado y en qué orden
+> **Auditoría de biblioteca** (19 €) — te dice qué tracks te van a fallar el sábado y en qué orden
 > arreglarlos. No repara: prioriza por riesgo de cabina, que es lo que no hace ningún limpiador.
 >
-> **Set por encargo** (49 €) — te cambian el slot a las siete y a las ocho tienes el set
+> **Set por encargo** (19 €) — te cambian el slot a las siete y a las ocho tienes el set
 > reordenado, con el porqué de cada transición.
 >
-> **Presupuesto y contrato de evento** (49 €) — las seis cláusulas que se pagan cuando faltan.
+> **Presupuesto y contrato de evento** (19 €) — las seis cláusulas que se pagan cuando faltan.
 >
-> Las seis juntas, 249 €. Ficha de cada una, con lo que NO hace, en
+> Las seis juntas, 59 €. Ficha de cada una, con lo que NO hace, en
 > github.com/sberriozabal-rgb/octava-skills
 
 ### Respuesta a "¿y esto qué hace exactamente?"
@@ -48,7 +48,7 @@ sin fuente: si los tocas, mantén las dos reglas.
 
 ## Línea neutra — venta por catálogo
 
-### `cobro-cartera-vencida` (79 €) — el de mejor conversión esperable
+### `cobro-cartera-vencida` (39 €) — el de mejor conversión esperable
 
 > ¿Tienes facturas vencidas y no sabes por cuál empezar?
 >
@@ -60,10 +60,10 @@ sin fuente: si los tocas, mantén las dos reglas.
 > Lo que más recupera no es reclamar antes: es dejar de reclamar sobre facturas que estaban mal
 > emitidas. Mientras el papel está mal, el reloj no corre a tu favor.
 >
-> 79 €, pago único. No sirve para cobrar a particulares. La ficha entera:
+> 39 €, pago único. No sirve para cobrar a particulares. La ficha entera:
 > github.com/sberriozabal-rgb/octava-skills/blob/main/catalogo/cobro-cartera-vencida.md
 
-### PACK CONTEXTO (89 €)
+### PACK CONTEXTO (35 €)
 
 > ¿Tienes un proyecto de IA con meses de trabajo dentro y miedo a perderlo?
 >
@@ -74,7 +74,7 @@ sin fuente: si los tocas, mantén las dos reglas.
 > Aviso importante: esto **no migra tu cuenta**. La plataforma no lo permite y no te lo voy a
 > vender como que sí. Es reconstrucción manual, ordenada y con los huecos declarados.
 >
-> Las dos juntas, 89 €.
+> Las dos juntas, 35 €.
 
 ---
 
@@ -115,7 +115,7 @@ la venta, y quema el contacto para siempre.
 
 ---
 
-## Hostelería — Kit de operación (49 €, por enlace)
+## Hostelería — Kit de operación (29 €, por enlace)
 
 Es la única pieza de hostelería que sí se vende por mensaje: cuesta poco, se ve antes de pagar y
 abre la conversación de la instalación. El enlace a la demostración va siempre antes que el de
@@ -129,7 +129,7 @@ compra.
 > Míralo con el restaurante del capítulo 19, sin registrarte:
 > sberriozabal-rgb.github.io/octava-skills/tablero/
 >
-> El Excel de las doce hojas para meter los tuyos está aquí, 49 €:
+> El Excel de las doce hojas para meter los tuyos está aquí, 29 €:
 > cabina.gumroad.com/l/kit-de-operacion
 
 ### Para LinkedIn o un grupo de restauranteros

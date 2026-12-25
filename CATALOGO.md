@@ -38,7 +38,7 @@ vendido. Se venden como instalación.
 
 **Precio ratificado (15-sep-2026):** Instalación Completa **4.900 €** (7 skills) · Instalación
 Esencial **2.500 €** (3 skills). `productividad-personal-turno` es la única con precio suelto:
-**199 €** pago único. `receta-estandar` entra en la Completa desde la decisión 11, al mismo
+**29 €** pago único. `receta-estandar` entra en la Completa desde la decisión 11, al mismo
 precio y solo con el anexo de seguridad alimentaria firmado (`venta/ANEXO-CONTRATO-INOCUIDAD.md`). Razón de cada cifra en [`catalogo/PRECIOS.md`](catalogo/PRECIOS.md).
 
 ## Línea 2 · CABINA — DJ (3 paquetes cerrados)
@@ -49,12 +49,12 @@ ficha comercial escrita para las seis.
 
 | Paquete | Skills | **Precio** | Auditoría |
 |---|---|---|---|
-| **CABINA CORE** | `auditoria-de-biblioteca`, `postmortem-de-bolo`, `set-por-encargo` | **149 €** | 19/20 las tres |
-| **CABINA EVENTOS** | `peticiones-a-repertorio`, `presupuesto-y-contrato-evento` | **99 €** | 19/20 las dos |
-| **CABINA CARRERA** | `demo-a-sello` | **49 €** | 19/20 |
-| **CABINA COMPLETA** | las seis | **249 €** | — |
+| **CABINA CORE** | `auditoria-de-biblioteca`, `postmortem-de-bolo`, `set-por-encargo` | **39 €** | 19/20 las tres |
+| **CABINA EVENTOS** | `peticiones-a-repertorio`, `presupuesto-y-contrato-evento` | **29 €** | 19/20 las dos |
+| **CABINA CARRERA** | `demo-a-sello` | **19 €** | 19/20 |
+| **CABINA COMPLETA** | las seis | **59 €** | — |
 
-Suelta: **49 €** cualquiera de las seis. Tarifa y razón de cada cifra en
+Suelta: **19 €** cualquiera de las seis. Tarifa y razón de cada cifra en
 [`catalogo/PRECIOS.md`](catalogo/PRECIOS.md#2--cabina-dj--tarifa-cerrada-15-sep-2026).
 
 > ✅ **Lista para publicar.** G1 y G3 levantados en las seis el 15-sep-2026: auditoría

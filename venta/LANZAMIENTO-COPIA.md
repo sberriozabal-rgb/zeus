@@ -13,9 +13,9 @@ empuje es el contrario al del catálogo:
 
 | Orden | Producto | Dónde está su comprador | Por qué primero |
 |---|---|---|---|
-| 1 | **PACK CONTEXTO** (89 €) y sus dos sueltas | r/ClaudeAI, r/ClaudeCode, X, Discord de Claude | El comprador **ya está en Claude** y tiene meses de proyecto que teme perder. Es el único producto cuyo dolor vive dentro de la herramienta |
-| 2 | **Cobro de cartera vencida** (79 €) | LinkedIn en español, grupos de pymes y contadores | Dolor con cifra, sector agnóstico, el comprador sabe cuánto tiene vencido |
-| 3 | **CABINA** (49–249 €) | r/DJs, r/Beatmatch, grupos de DJ en español, DJ TechTools | Nicho real, pero hay que enseñarles primero qué es una skill |
+| 1 | **PACK CONTEXTO** (35 €) y sus dos sueltas | r/ClaudeAI, r/ClaudeCode, X, Discord de Claude | El comprador **ya está en Claude** y tiene meses de proyecto que teme perder. Es el único producto cuyo dolor vive dentro de la herramienta |
+| 2 | **Cobro de cartera vencida** (39 €) | LinkedIn en español, grupos de pymes y contadores | Dolor con cifra, sector agnóstico, el comprador sabe cuánto tiene vencido |
+| 3 | **CABINA** (19–59 €) | r/DJs, r/Beatmatch, grupos de DJ en español, DJ TechTools | Nicho real, pero hay que enseñarles primero qué es una skill |
 | 4 | Instalación de hostelería | Visita, WhatsApp, carta en mano | El correo en frío está agotado: 130 envíos, 0 visitas |
 
 **La skill gratuita es el anzuelo en todos los canales**: dos líneas para instalarla y ver cómo
@@ -78,8 +78,8 @@ trabaja una pieza de la serie.
 > Happy to answer anything about how they're structured (the frontmatter, the procedure
 > template, the validator) — that part is reusable for anyone writing their own.
 
-**Comentario propio, nada más publicar:** `Prices, since people ask: singles 49 €, DJ bundle of
-six 249 €, receivables 79 €, context pack 89 €. Gumroad, one-time, no subscription.`
+**Comentario propio, nada más publicar:** `Prices, since people ask: DJ singles 19 €, DJ bundle of
+six 59 €, receivables 39 €, context pack 35 €. Gumroad, one-time, no subscription.`
 
 ## 2 · Show HN (inglés) · al día siguiente
 
@@ -127,7 +127,7 @@ hecho el validador de 20 puntos y por qué 19/20 y no 20.
 > Lo que más recupera no es reclamar antes: es dejar de reclamar sobre facturas mal emitidas.
 > Mientras el papel está mal, el reloj no corre a tu favor.
 >
-> No es asesoría jurídica y no sirve para cobrar a particulares. 79 €, pago único. Ficha
+> No es asesoría jurídica y no sirve para cobrar a particulares. 39 €, pago único. Ficha
 > completa en el primer comentario.
 
 **Primer comentario:** `https://github.com/sberriozabal-rgb/octava-skills/blob/main/catalogo/cobro-cartera-vencida.md`
