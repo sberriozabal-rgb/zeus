@@ -386,6 +386,7 @@ El 24/25-dic quedaron publicados en ella los nueve libros, todos en **USD**:
 - **Plan de cobro de facturas vencidas · skill para Claude a 9 € en esta tienda.** Sergio lo decide
   el 25-dic-2026 (primero mantuvo 39 €; el mismo día lo dejó en 9 €), aunque el punto 9 lo fijaba
   en 79. Lo deroga en ese punto, solo para esta tienda. Ninguna sesión lo cambia sin orden suya.
+  **Ampliado a Polar:** Sergio pidió igualar el precio en los dos canales; queda a 9 en ambos.
 - Una sola sesión toca Gumroad a la vez: el 25-dic dos sesiones editaron los mismos productos en
   paralelo.
 

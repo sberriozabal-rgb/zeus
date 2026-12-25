@@ -36,6 +36,9 @@ VERSION_API = "2026-10"
 # (GUMROAD-ALTA.md, «Moneda»): la cifra no se convierte, el número es el precio.
 MONEDAS = ("usd", "eur")
 
+# Precios que el titular fijó aparte y que mandan sobre catalogo.json (DECISIONES.md, punto 14).
+PRECIOS_TITULAR = {"cobro-cartera-vencida": 9}
+
 
 def markdown(h):
     """HTML de catalogo.json (p, ul, li, strong, em, a) a Markdown, que es lo que admite Polar."""
@@ -129,6 +132,8 @@ def main():
     desconocidos = solo - {p["slug"] for p in catalogo}
     if desconocidos:
         sys.exit(f"No están en el catálogo: {sorted(desconocidos)}")
+    for p in catalogo:
+        p["precio"] = PRECIOS_TITULAR.get(p["slug"], p["precio"])
     lote = []
     for p in catalogo:
         if solo and p["slug"] not in solo:

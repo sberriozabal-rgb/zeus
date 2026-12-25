@@ -24,6 +24,8 @@ Organización **OCTAVA** en `polar.sh` (producción, no sandbox). Alta por API c
   una suelta ve el catálogo entero, y los pasos 4 y 5 de §1 ya no hacen falta.
 - **Moneda:** Polar obliga a poner precio en la moneda por defecto de la organización (USD). Se puso
   la misma cifra en USD y en EUR, sin convertir, con impuestos incluidos.
+- **Plan de cobro a 9, no a 79:** igualado al precio de Gumroad por orden del titular (decisión 14).
+  La tabla de §2 conserva la tarifa de septiembre.
 - **Repetir o ampliar el alta:** `python3 venta/publicar_polar.py ../zeus-entrega --crear --publicar`; no duplica lo que ya está.
 
 Lo que sigue es la configuración prevista en septiembre.
