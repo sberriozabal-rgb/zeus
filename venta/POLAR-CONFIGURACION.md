@@ -7,6 +7,27 @@
 > entregue por acceso a repositorio. La plantilla de texto de producto y la lista de lo que NO se
 > pone siguen valiendo tal cual.
 
+## Estado a 25-dic-2026: catálogo subido a producción
+
+Organización **OCTAVA** en `polar.sh` (producción, no sandbox). Alta por API con
+[`publicar_polar.py`](publicar_polar.py), verificada leyendo de vuelta nombre, precio, zip y portada.
+
+| Qué | Estado |
+|---|---|
+| 15 productos de septiembre, tarifa ratificada | Públicos, con enlace de pago |
+| 11 productos de diciembre | **Borrador**: su precio es propuesta hasta que el titular lo confirme |
+| `kit-de-operacion` | Sin subir: falta su Excel |
+| Libros de Gumroad | Sin subir: sus archivos no están en los repositorios |
+| **Cobro** | **Todavía no**: Polar marca `checkout_payments: false` hasta que el titular complete el alta (datos, identidad, cuenta de pago) |
+
+- **Entrega:** descarga del zip de cada producto, no acceso a `zeus-entrega`. Así nadie que compre
+  una suelta ve el catálogo entero, y los pasos 4 y 5 de §1 ya no hacen falta.
+- **Moneda:** Polar obliga a poner precio en la moneda por defecto de la organización (USD). Se puso
+  la misma cifra en USD y en EUR, sin convertir, con impuestos incluidos.
+- **Publicar los de diciembre:** `python3 venta/publicar_polar.py ../zeus-entrega --crear --publicar`.
+
+Lo que sigue es la configuración prevista en septiembre.
+
 Plan **gratuito** (5 % + 0,50 $, sin cuota fija). No saltes al plan de 20 $/mes hasta que el
 script `punto_equilibrio.py` de `forja-fabrica-de-skills` diga que compensa: con pocos productos
 al mes, la cuota fija se come el ahorro de comisión.
