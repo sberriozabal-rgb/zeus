@@ -15,7 +15,7 @@ Organización **OCTAVA** en `polar.sh` (producción, no sandbox). Alta por API c
 | Qué | Estado |
 |---|---|
 | 15 productos de septiembre, tarifa ratificada | Públicos, con enlace de pago |
-| 11 productos de diciembre | **Borrador**: su precio es propuesta hasta que el titular lo confirme |
+| 11 productos de diciembre | Públicos, con enlace de pago. El titular ordenó publicarlos con los precios propuestos el 25-dic-2026 |
 | `kit-de-operacion` | Sin subir: falta su Excel |
 | Libros de Gumroad | Sin subir: sus archivos no están en los repositorios |
 | **Cobro** | **Todavía no**: Polar marca `checkout_payments: false` hasta que el titular complete el alta (datos, identidad, cuenta de pago) |
@@ -24,7 +24,7 @@ Organización **OCTAVA** en `polar.sh` (producción, no sandbox). Alta por API c
   una suelta ve el catálogo entero, y los pasos 4 y 5 de §1 ya no hacen falta.
 - **Moneda:** Polar obliga a poner precio en la moneda por defecto de la organización (USD). Se puso
   la misma cifra en USD y en EUR, sin convertir, con impuestos incluidos.
-- **Publicar los de diciembre:** `python3 venta/publicar_polar.py ../zeus-entrega --crear --publicar`.
+- **Repetir o ampliar el alta:** `python3 venta/publicar_polar.py ../zeus-entrega --crear --publicar`; no duplica lo que ya está.
 
 Lo que sigue es la configuración prevista en septiembre.
 
