@@ -390,6 +390,7 @@ El 24/25-dic quedaron publicados en ella los nueve libros, todos en **USD**:
 - **Skills a precio de entrada, de 7 a 19, en Gumroad y en Polar.** Confirmado por Sergio el
   25-dic-2026. Deroga la tarifa suelta de `PRECIOS.md` (49 a 249) para estas dos tiendas; las cifras
   por producto están en `catalogo.json` de `zeus-entrega`. Las instalaciones presenciales no cambian.
+- **Gumroad, todo en dólares** (orden de Sergio, 25-dic-2026), con la misma cifra y sin convertir.
 - Una sola sesión toca Gumroad a la vez: el 25-dic dos sesiones editaron los mismos productos en
   paralelo.
 
