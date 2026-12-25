@@ -1,5 +1,8 @@
 # Tarifa — CERRADA el 15-sep-2026
 
+> **25-dic-2026:** en Gumroad y Polar las skills sueltas y sus packs se venden de **7 a 19**, no a las
+> cifras de §2 y §3 ni a los 199 de la suelta de §1 (decisión 14). Las instalaciones no cambian.
+
 Todas las cifras están **ratificadas**. Ya no llevan `[A VALIDAR]`: el gate **G3 está levantado
 en las 17 piezas**. Decisiones y su razón en [`DECISIONES.md`](DECISIONES.md).
 

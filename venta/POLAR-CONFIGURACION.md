@@ -7,6 +7,28 @@
 > entregue por acceso a repositorio. La plantilla de texto de producto y la lista de lo que NO se
 > pone siguen valiendo tal cual.
 
+## Estado a 25-dic-2026: 35 productos en producción
+
+Organización **OCTAVA** en `polar.sh` (producción, no sandbox).
+
+| Qué | Estado |
+|---|---|
+| 9 libros y Plan de cobro | Públicos, copiados de Gumroad |
+| 25 skills | Públicas, a **precio de entrada de 7 a 19**, con la ficha, portada y zip revisados de `zeus-entrega` |
+| `kit-de-operacion` | Sin subir: falta su Excel |
+| **Cobro** | **Todavía no**: Polar marca `checkout_payments: false` hasta que el titular complete el alta (datos, identidad, cuenta de pago) |
+
+- **Gumroad manda** (orden del titular): precio, ficha, portadas y archivos. Tras cambiar algo allí:
+  `python3 venta/sincronizar_gumroad_polar.py --catalogo ../zeus-entrega --aplicar`.
+- **Catálogo revisado:** hasta que se fusione zeus-entrega#2, `../zeus-entrega` tiene que estar en la
+  rama `claude/nice-bell-8x2brc`; `main` lleva la tarifa antigua.
+- **Entrega:** descarga del archivo de cada producto, no acceso a `zeus-entrega`. Los pasos 4 y 5 de
+  §1 ya no hacen falta.
+- **Moneda:** Polar obliga a poner precio en USD. Las 25 skills llevan la misma cifra en USD y EUR.
+- **Nombres:** máximo 64 caracteres; los que no caben se abrevian en el propio script.
+
+Lo que sigue es la configuración prevista en septiembre.
+
 Plan **gratuito** (5 % + 0,50 $, sin cuota fija). No saltes al plan de 20 $/mes hasta que el
 script `punto_equilibrio.py` de `forja-fabrica-de-skills` diga que compensa: con pocos productos
 al mes, la cuota fija se come el ahorro de comisión.
