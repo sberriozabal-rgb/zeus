@@ -7,29 +7,25 @@
 > entregue por acceso a repositorio. La plantilla de texto de producto y la lista de lo que NO se
 > pone siguen valiendo tal cual.
 
-## Estado a 25-dic-2026: catálogo subido a producción
+## Estado a 25-dic-2026: 35 productos en producción
 
-Organización **OCTAVA** en `polar.sh` (producción, no sandbox). Alta por API con
-[`publicar_polar.py`](publicar_polar.py), verificada leyendo de vuelta nombre, precio, zip y portada.
+Organización **OCTAVA** en `polar.sh` (producción, no sandbox).
 
 | Qué | Estado |
 |---|---|
-| 15 productos de septiembre, tarifa ratificada | Públicos, con enlace de pago |
-| 11 productos de diciembre | Públicos, con enlace de pago. El titular ordenó publicarlos con los precios propuestos el 25-dic-2026 |
+| 9 libros y Plan de cobro | Públicos, copiados de Gumroad |
+| 25 skills | Públicas, a **precio de entrada de 7 a 19**, con la ficha, portada y zip revisados de `zeus-entrega` |
 | `kit-de-operacion` | Sin subir: falta su Excel |
-| 9 libros de Gumroad | Públicos, con enlace de pago, copiados de Gumroad con [`sincronizar_gumroad_polar.py`](sincronizar_gumroad_polar.py) |
 | **Cobro** | **Todavía no**: Polar marca `checkout_payments: false` hasta que el titular complete el alta (datos, identidad, cuenta de pago) |
 
-- **Entrega:** descarga del zip de cada producto, no acceso a `zeus-entrega`. Así nadie que compre
-  una suelta ve el catálogo entero, y los pasos 4 y 5 de §1 ya no hacen falta.
-- **Sin equivalente en Gumroad:** las otras 25 skills están públicas en Polar con su tarifa.
-- **Moneda:** Polar obliga a poner precio en la moneda por defecto de la organización (USD). Se puso
-  la misma cifra en USD y en EUR, sin convertir, con impuestos incluidos.
-- **Gumroad manda** en lo que está en los dos canales (orden del titular, 25-dic-2026): precio, ficha,
-  portadas y archivos. Tras cambiar algo en Gumroad: `python3 venta/sincronizar_gumroad_polar.py --aplicar`.
-- **Plan de cobro a 9, no a 79**, con el zip 1.3.0 y la ficha de Gumroad (decisión 14).
-  La tabla de §2 conserva la tarifa de septiembre.
-- **Repetir o ampliar el alta:** `python3 venta/publicar_polar.py ../zeus-entrega --crear --publicar`; no duplica lo que ya está.
+- **Gumroad manda** (orden del titular): precio, ficha, portadas y archivos. Tras cambiar algo allí:
+  `python3 venta/sincronizar_gumroad_polar.py --catalogo ../zeus-entrega --aplicar`.
+- **Catálogo revisado:** hasta que se fusione zeus-entrega#2, `../zeus-entrega` tiene que estar en la
+  rama `claude/nice-bell-8x2brc`; `main` lleva la tarifa antigua.
+- **Entrega:** descarga del archivo de cada producto, no acceso a `zeus-entrega`. Los pasos 4 y 5 de
+  §1 ya no hacen falta.
+- **Moneda:** Polar obliga a poner precio en USD. Las 25 skills llevan la misma cifra en USD y EUR.
+- **Nombres:** máximo 64 caracteres; los que no caben se abrevian en el propio script.
 
 Lo que sigue es la configuración prevista en septiembre.
 

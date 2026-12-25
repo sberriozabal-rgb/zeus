@@ -3,14 +3,17 @@
 
 Copia nombre, descripción, precio, portadas y archivos de cada producto publicado en Gumroad.
 Lo que no existe en Polar se crea, público y con enlace de pago; lo que existe se iguala.
-No toca los productos de Polar que no estén en Gumroad: solo los lista.
+Con --catalogo añade las skills de `zeus-entrega` que aún no estén en Gumroad (hay un límite de altas
+al día): ficha, precio, portada y zip de catalogo.json. En cuanto se publican allí, manda Gumroad.
+No toca los demás productos de Polar: solo los lista.
 
 Uso:
     python3 venta/sincronizar_gumroad_polar.py            # simulacro: lee, no escribe
-    python3 venta/sincronizar_gumroad_polar.py --aplicar
+    python3 venta/sincronizar_gumroad_polar.py --catalogo ../zeus-entrega --aplicar
 
 Credenciales: GUMROAD_ACCESS_TOKEN y POLAR_ACCESS_TOKEN, o el proxy de la sesión, que las inyecta.
-Moneda: Polar exige USD. Un precio en otra moneda se pone con la misma cifra en ambas.
+Moneda: Polar exige USD. Un precio en otra moneda se pone con la misma cifra en ambas; los del
+catálogo, que están en euros, también.
 """
 import base64
 import hashlib
@@ -26,7 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from publicar_polar import Polar, slug_de  # noqa: E402
+from polar_api import Polar, slug_de  # noqa: E402
 
 # Archivos que Gumroad aún lista pero que otra versión del mismo producto sustituye.
 ARCHIVOS_SUSTITUIDOS = {"RohXJV8orv9e1fk40yRsVw=="}  # Plan de cobro, zip anterior a la 1.3.0
@@ -65,12 +68,24 @@ def markdown(h):
     return re.sub(r"\n{3,}", "\n\n", h).strip()
 
 
-def nombre_polar(nombre):
-    """Polar admite 64 caracteres: si no cabe, se quita el paréntesis final. Nunca se corta a ciegas."""
+# Polar admite 64 caracteres de nombre. Los que no caben, abreviados a mano.
+NOMBRES_CORTOS = {
+    "el-repertorio-recetas": "El Repertorio. 92 platos y 16 bases de cocina española",
+    "pack-contexto": "Pack Contexto · ordena y respalda tus proyectos (2 skills)",
+    "fabrica-de-skills": "Fábrica de skills · 8 skills para crear skills de Claude",
+    "prompt-creator": "Prompt Creator · crea y puntúa tus prompts (2 skills)",
+    "pack-control-local": "Control del local · 4 skills de Claude para restaurantes",
+    "project-maker-magic": "Project Maker Magic · plugin para montar un proyecto de cero",
+    "escritura-verificada": "Escritura verificada · skill para artículos y discursos",
+    "universal-compilador-contexto": "Compilador de contexto · ordena la carpeta de tu proyecto",
+    "cabina-core": "Cabina Core · 3 skills para DJ: biblioteca, set y parte",
+    "cabina-eventos": "Cabina Eventos · 2 skills para DJ: peticiones y contrato",
+}
+
+
+def nombre_polar(slug, nombre):
     if len(nombre) > 64:
-        nombre = re.sub(r"\s*\([^)]*\)$", "", nombre)
-    if len(nombre) > 64:
-        sys.exit(f"Nombre de más de 64 caracteres: {nombre}")
+        nombre = NOMBRES_CORTOS.get(slug) or sys.exit(f"{slug}: falta un nombre de 64 caracteres o menos")
     return nombre
 
 
@@ -106,9 +121,29 @@ def prepara(resumen):
     orden = sorted(p["covers"], key=lambda c: c["id"] != p["main_cover_id"])
     portadas = [baja(c["original_url"]) for c in orden]
     monedas = ["usd"] + ([p["currency"]] if p["currency"] != "usd" else [])
-    return {"slug": slug, "nombre": nombre_polar(p["name"]), "descripcion": markdown(p["description"]),
+    return {"slug": slug, "nombre": nombre_polar(slug, p["name"]), "descripcion": markdown(p["description"]),
             "precios": {m: p["price"] for m in monedas}, "archivos": archivos,
             "portadas": [(f"{slug}-{i + 1}.{extension(d)}", d) for i, d in enumerate(portadas)]}
+
+
+def del_catalogo(carpeta, ya_estan):
+    def lee(ruta):
+        with open(os.path.join(carpeta, ruta), "rb") as f:
+            return f.read()
+    salida = []
+    for p in json.loads(lee("catalogo.json")):
+        slug = p["slug"]
+        if slug in ya_estan:
+            continue
+        if not p["zip"]:
+            print(f"fuera    {slug}: no tiene archivo que entregar")
+            continue
+        salida.append({"slug": slug, "nombre": nombre_polar(slug, p["nombre"]),
+                       "descripcion": markdown(p["descripcion_html"]),
+                       "precios": {"usd": p["precio"] * 100, "eur": p["precio"] * 100},
+                       "archivos": [(f"{slug}.zip", lee(p["zip"]))],
+                       "portadas": [(f"{slug}-1.png", lee(p["portada"]))]})
+    return salida
 
 
 def main():
@@ -116,6 +151,8 @@ def main():
     publicados = [p for p in gumroad("/products")["products"] if p["published"]]
     with ThreadPoolExecutor(4) as ex:
         origen = list(ex.map(prepara, publicados))
+    if "--catalogo" in sys.argv:
+        origen += del_catalogo(sys.argv[sys.argv.index("--catalogo") + 1], {o["slug"] for o in origen})
     polar = Polar("https://api.polar.sh")
     subidos = {(f["service"], f["name"], f["checksum_sha256_base64"]): f["id"]
                for f in polar.todos("/v1/files/") if f.get("is_uploaded")}
@@ -168,7 +205,7 @@ def main():
             "payment_processor": "stripe", "products": [x["id"]], "label": slug, "metadata": meta})
         print(f"{'igualado' if slug in productos else 'creado':<8} {precio:<22} {slug:<30} {e['url']}", flush=True)
     sobran = sorted(set(productos) - {o["slug"] for o in origen})
-    print(f"\nEn Polar y no en Gumroad ({len(sobran)}): {', '.join(sobran)}")
+    print(f"\nEn Polar y fuera de esta sincronización ({len(sobran)}): {', '.join(sobran)}")
 
 
 if __name__ == "__main__":
