@@ -17,14 +17,17 @@ Organización **OCTAVA** en `polar.sh` (producción, no sandbox). Alta por API c
 | 15 productos de septiembre, tarifa ratificada | Públicos, con enlace de pago |
 | 11 productos de diciembre | Públicos, con enlace de pago. El titular ordenó publicarlos con los precios propuestos el 25-dic-2026 |
 | `kit-de-operacion` | Sin subir: falta su Excel |
-| Libros de Gumroad | Sin subir: sus archivos no están en los repositorios |
+| 9 libros de Gumroad | Públicos, con enlace de pago, copiados de Gumroad con [`sincronizar_gumroad_polar.py`](sincronizar_gumroad_polar.py) |
 | **Cobro** | **Todavía no**: Polar marca `checkout_payments: false` hasta que el titular complete el alta (datos, identidad, cuenta de pago) |
 
 - **Entrega:** descarga del zip de cada producto, no acceso a `zeus-entrega`. Así nadie que compre
   una suelta ve el catálogo entero, y los pasos 4 y 5 de §1 ya no hacen falta.
+- **Sin equivalente en Gumroad:** las otras 25 skills están públicas en Polar con su tarifa.
 - **Moneda:** Polar obliga a poner precio en la moneda por defecto de la organización (USD). Se puso
   la misma cifra en USD y en EUR, sin convertir, con impuestos incluidos.
-- **Plan de cobro a 9, no a 79:** igualado al precio de Gumroad por orden del titular (decisión 14).
+- **Gumroad manda** en lo que está en los dos canales (orden del titular, 25-dic-2026): precio, ficha,
+  portadas y archivos. Tras cambiar algo en Gumroad: `python3 venta/sincronizar_gumroad_polar.py --aplicar`.
+- **Plan de cobro a 9, no a 79**, con el zip 1.3.0 y la ficha de Gumroad (decisión 14).
   La tabla de §2 conserva la tarifa de septiembre.
 - **Repetir o ampliar el alta:** `python3 venta/publicar_polar.py ../zeus-entrega --crear --publicar`; no duplica lo que ya está.
 
