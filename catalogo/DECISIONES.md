@@ -365,6 +365,30 @@ importa, el mismo script genera un repositorio por producto.
 
 ---
 
+## 14 · Tienda de Gumroad `sberriozabal`: libros en USD y cobro a 39 € — DECIDIDA POR SERGIO (25-dic-2026)
+
+La cuenta de Gumroad conectada a las sesiones es **sberriozabal.gumroad.com** (no `cabina`).
+El 24/25-dic quedaron publicados en ella los nueve libros, todos en **USD**:
+
+| Libro | Precio |
+|---|---|
+| Historia de la hostelería y la gastronomía | 9,99 |
+| Quick Wins en los restaurantes | 9,99 |
+| El Cuaderno de Berriozábal (Octava Recetas I) | 9,99 |
+| El Repertorio (PDF + EPUB) | 12,99 |
+| MERMA | 7,99 |
+| Sangre templada | 7,99 |
+| Todavía no | 6,99 |
+| El año de las cigarras / The Year of the Cicadas | 3,99 cada uno |
+
+- «Recetas españolas adaptadas a México» (490 €, sin archivo) **borrado**: era un duplicado de
+  *El Repertorio*.
+- **Plan de cobro de facturas vencidas · skill para Claude a 39 € en esta tienda.** Sergio decide
+  mantenerlo así el 25-dic-2026, aunque el punto 9 lo fijaba en 79. Lo deroga en ese punto, solo
+  para esta tienda. Ninguna sesión lo sube sin orden suya.
+- Una sola sesión toca Gumroad a la vez: el 25-dic dos sesiones editaron los mismos productos en
+  paralelo.
+
 ## Lo que NO he decidido, y por qué
 
 0. ~~Cambiar la visibilidad de `zeus` a público.~~ ✅ Hecho por Sergio el 16-sep-2026 y
