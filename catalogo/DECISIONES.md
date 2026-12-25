@@ -383,9 +383,9 @@ El 24/25-dic quedaron publicados en ella los nueve libros, todos en **USD**:
 
 - «Recetas españolas adaptadas a México» (490 €, sin archivo) **borrado**: era un duplicado de
   *El Repertorio*.
-- **Plan de cobro de facturas vencidas · skill para Claude a 39 € en esta tienda.** Sergio decide
-  mantenerlo así el 25-dic-2026, aunque el punto 9 lo fijaba en 79. Lo deroga en ese punto, solo
-  para esta tienda. Ninguna sesión lo sube sin orden suya.
+- **Plan de cobro de facturas vencidas · skill para Claude a 9 € en esta tienda.** Sergio lo decide
+  el 25-dic-2026 (primero mantuvo 39 €; el mismo día lo dejó en 9 €), aunque el punto 9 lo fijaba
+  en 79. Lo deroga en ese punto, solo para esta tienda. Ninguna sesión lo cambia sin orden suya.
 - Una sola sesión toca Gumroad a la vez: el 25-dic dos sesiones editaron los mismos productos en
   paralelo.
 
