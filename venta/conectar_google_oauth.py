@@ -33,7 +33,7 @@ ENV_LOCAL = RAIZ / ".env.local"
 # Para este script, usamos credenciales de cliente público (desktop app)
 CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
 CLIENT_SECRET = "YOUR_GOOGLE_CLIENT_SECRET"
-REDIRECT_URI = "http://localhost:8888/callback"
+REDIRECT_URI = "http://localhost:9999/callback"
 SCOPES = [
     "https://www.googleapis.com/auth/drive",  # Para leer/escribir archivos
     "https://www.googleapis.com/auth/spreadsheets",  # Datos fiscales
@@ -95,7 +95,7 @@ def obtener_token_google(email: str) -> dict:
     print(f"   Link: {auth_url[:80]}...\n")
 
     # Paso 2: Iniciar servidor local
-    server = HTTPServer(("localhost", 8888), OAuth2Handler)
+    server = HTTPServer(("localhost", 9999), OAuth2Handler)
 
     # Paso 3: Abrir navegador (Chrome/Chromium)
     try:
