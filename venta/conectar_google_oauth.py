@@ -19,10 +19,12 @@ import os
 import sys
 import json
 import webbrowser
+import subprocess
 from pathlib import Path
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlencode
 import requests
+import platform
 
 RAIZ = Path(__file__).parent.parent
 ENV_LOCAL = RAIZ / ".env.local"
@@ -95,8 +97,18 @@ def obtener_token_google(email: str) -> dict:
     # Paso 2: Iniciar servidor local
     server = HTTPServer(("localhost", 8888), OAuth2Handler)
 
-    # Paso 3: Abrir navegador
-    webbrowser.open(auth_url)
+    # Paso 3: Abrir navegador (Chrome/Chromium)
+    try:
+        if platform.system() == "Darwin":  # macOS
+            subprocess.Popen(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", auth_url])
+        elif platform.system() == "Linux":
+            subprocess.Popen(["google-chrome", auth_url])
+        elif platform.system() == "Windows":
+            subprocess.Popen(["chrome.exe", auth_url])
+        else:
+            webbrowser.open(auth_url)
+    except:
+        webbrowser.open(auth_url)
 
     print("⏳ Esperando autorización en navegador...")
     print("   (Si no se abre el navegador, copia y pega este link):\n")
