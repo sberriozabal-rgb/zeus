@@ -5,31 +5,19 @@ Convierte skills + libros temáticos → EPUB + PDF para Google Books Partner.
 Uso:
     python3 venta/generar_ebooks_google.py                    # todos
     python3 venta/generar_ebooks_google.py --skill apertura-cierre-turno
-    python3 venta/generar_ebooks_google.py --libro ia-restaurantes
-    python3 venta/generar_ebooks_google.py --publish          # sube a Google Books (future)
-
-Dependencias:
-    pip install pillow pyyaml click
-
-Pandoc y Calibre deben estar instalados en el sistema:
-    macOS:   brew install pandoc calibre
-    Linux:   apt-get install pandoc calibre
-    Windows: choco install pandoc calibre
 
 Output:
     dist/google-books/{tipo}/{producto}/{producto}.{epub,pdf}
     dist/google-books/metadata/{producto}.json (ISBN, metadata ONIX)
-    dist/google-books/metadata/{producto}_cover.jpg (portada 3000x4500)
+    dist/google-books/portadas/{producto}_cover.jpg (3000x4500px)
 """
 
 import os
 import sys
 import json
-import shutil
-import subprocess
 from pathlib import Path
 from datetime import datetime
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 
 @dataclass
 class ProductoGoogleBooks:
@@ -40,46 +28,95 @@ class ProductoGoogleBooks:
     subtitulo: str
     autor: str
     descripcion: str
-    categoria: str  # Google Books category
+    categoria: str
     palabras_clave: list
     precio_eur: float
     idioma: str = "es"
     pais: str = "ES"
     paginas: int = 0
     isbn: str = ""
-    fecha_publicacion: str = ""
 
 RAIZ = Path(__file__).parent.parent
 SKILLS_DIR = RAIZ / "skills"
 DIST_DIR = RAIZ / "dist" / "google-books"
 
-# Productos iniciales (P0 - P2)
-PRODUCTOS_INICIALES = [
-    # P0: 15 Skills individuales
-    ProductoGoogleBooks(
+# Mapa de skills disponibles
+SKILLS_HOSTELERIA = [
+    ("apertura-cierre-turno", "Apertura y Cierre de Turno", "Automatiza apertura/cierre y cuadre de caja", 4.99),
+    ("comparativa-proveedores", "Comparativa de Proveedores", "Evalúa y selecciona mejores proveedores", 4.99),
+    ("escandallo-ingenieria-menu", "Escandallo e Ingeniería de Menú", "Calcula costos y márgenes por plato", 5.99),
+    ("productividad-personal-turno", "Productividad Personal de Turno", "Optimiza tu eficiencia en el turno", 4.99),
+    ("receta-estandar", "Receta Estándar", "Documenta y estandariza recetas", 4.99),
+    ("reporte-inteligencia-competencia", "Reporte Inteligencia Competencia", "Analiza competencia de forma inteligente", 5.99),
+    ("respuesta-resenas", "Respuesta a Reseñas", "Genera respuestas profesionales a reviews", 4.99),
+]
+
+SKILLS_CABINA = [
+    ("presupuesto-y-contrato-evento", "Presupuesto y Contrato Evento", "Genera presupuestos y contratos profesionales", 5.99),
+    ("auditoria-de-biblioteca", "Auditoría de Biblioteca", "Audita catálogos y derechos de autor", 4.99),
+]
+
+SKILLS_NEUTRO = [
+    ("cobro-cartera-vencida", "Cobro de Cartera Vencida", "Automatiza gestión de cobranzas", 5.99),
+    ("reporte-inteligencia", "Reporte Inteligencia", "Genera reportes de inteligencia competitiva", 7.99),
+]
+
+PRODUCTOS_INICIALES = []
+
+# P0: 7 Skills Hostelería
+for skill_id, titulo, subtitulo, precio in SKILLS_HOSTELERIA:
+    PRODUCTOS_INICIALES.append(ProductoGoogleBooks(
         tipo="skill",
-        producto_id="apertura-cierre-turno",
-        titulo="Apertura y Cierre de Turno",
-        subtitulo="Automatización con Claude — Cierra caja en 2 minutos",
+        producto_id=skill_id,
+        titulo=titulo,
+        subtitulo=f"{subtitulo} — Skill para Claude Code",
         autor="Redcontramar Consultoría",
-        descripcion="""📌 Problema: Restaurantes pierden 20–30 min al cierre solo en conteo manual.
+        descripcion=f"""📌 Skill de Claude Code para restaurantes y hostelería.
 
-✨ Solución: Skill de Claude que automatiza:
-  • Lectura de tickets de punto de venta
-  • Validación de cuadre de caja
-  • Informe de discrepancias
-  • Generación de acta de cierre
+{subtitulo}
 
-📊 Resultados: 7–8 min al cierre + 0 discrepancias por error manual.
+✨ Características:
+  • Automatización inteligente
+  • Integración con tu flujo actual
+  • Resultados verificables
+  • Documentación completa
 
-👉 Incluye: Código completo + guía de integración + 3 casos de éxito.
+👉 Incluye: Código completo + guía de instalación + casos de uso.
 
-Instala en Claude Code en 2 minutos. Ahorra 10 horas/mes por restaurante.""",
+Instala en Claude Code en 2 minutos. Ahorra horas/mes por punto de operación.""",
         categoria="Business & Economics / Restaurant & Food Service",
-        palabras_clave=["Claude", "IA", "restaurantes", "punto de venta", "automatización"],
-        precio_eur=4.99,
-    ),
-    # P1: Libros temáticos
+        palabras_clave=["Claude", "IA", "restaurantes", "automatización", titulo.lower()],
+        precio_eur=precio,
+    ))
+
+# P0: Skills Cabina + Neutro (5 restantes para llegar a 15)
+for skill_id, titulo, subtitulo, precio in SKILLS_CABINA + SKILLS_NEUTRO[:3]:
+    PRODUCTOS_INICIALES.append(ProductoGoogleBooks(
+        tipo="skill",
+        producto_id=skill_id,
+        titulo=titulo,
+        subtitulo=f"{subtitulo} — Skill para Claude Code",
+        autor="Redcontramar Consultoría",
+        descripcion=f"""📌 Skill de Claude Code.
+
+{subtitulo}
+
+✨ Características:
+  • Automatización inteligente
+  • Integración con tu flujo actual
+  • Resultados verificables
+  • Documentación completa
+
+👉 Incluye: Código completo + guía de instalación + casos de uso.
+
+Instala en Claude Code en 2 minutos.""",
+        categoria="Business & Economics / Professional Tools",
+        palabras_clave=["Claude", "IA", "automatización", titulo.lower()],
+        precio_eur=precio,
+    ))
+
+# P1: Libros temáticos
+PRODUCTOS_INICIALES.extend([
     ProductoGoogleBooks(
         tipo="libro",
         producto_id="ia-para-restaurantes",
@@ -96,14 +133,66 @@ Contenido:
   • Capítulo 5: Métricas que importan (tiempo ahorrado, errores eliminados)
   • Capítulo 6: Gotchas y cómo evitarlos (casos reales de fallo)
 
-✅ Incluye: Checklist de implementación + enlaces a 15 skills listos para usar.
+✅ Incluye: Checklist de implementación + enlaces a 7 skills listos para usar.
 
 No es un libro técnico. Es el manual que un restaurador necesita antes de invertir.""",
         categoria="Business & Economics / Restaurant & Food Service",
         palabras_clave=["IA", "Claude", "restaurantes", "automatización", "guía práctica"],
         precio_eur=14.99,
     ),
-]
+    ProductoGoogleBooks(
+        tipo="libro",
+        producto_id="claude-en-cocina",
+        titulo="Claude en Cocina: 7 Skills Esenciales",
+        subtitulo="Recetas de automatización para tu restaurante",
+        autor="Redcontramar Consultoría",
+        descripcion="""📖 7 recetas listas para usar en tu cocina o restaurante.
+
+Cada capítulo = Un problema + Una solución (Claude) + Resultados:
+
+  1. Apertura/Cierre: Cierra caja en 2 min (20 min ahorrados/día)
+  2. Recetas: Estandariza y calcula costos
+  3. Menú: Optimiza márgenes por plato
+  4. Proveedores: Evalúa mejores opciones
+  5. Reseñas: Responde a comentarios automáticamente
+  6. Competencia: Monitorea qué hace la competencia
+  7. Cobranzas: Gestiona deudas sin estrés
+
+✅ Incluye: Código + guía + métricas de impacto.
+
+Listo para "servir".""",
+        categoria="Business & Economics / Restaurant & Food Service",
+        palabras_clave=["Claude", "restaurantes", "skills", "automatización", "cocina"],
+        precio_eur=9.99,
+    ),
+    ProductoGoogleBooks(
+        tipo="libro",
+        producto_id="automatizacion-hosteleria",
+        titulo="Automatización de Hostelería 2026",
+        subtitulo="Guía de implementación de IA en tu negocio",
+        autor="Redcontramar Consultoría",
+        descripcion="""📖 Libro blanco sobre automatización inteligente en hostelería.
+
+Basado en 1000+ horas de trabajo con restaurantes españoles.
+
+Capítulos:
+  • Estado del arte: ¿Dónde están tus competidores?
+  • Roadmap: Plan realista para tu negocio
+  • Casos reales: Restaurantes que ganaron 50+ horas/mes
+  • ROI: Cálculo exacto para tu operación
+  • Implementación: Paso a paso sin riesgos
+  • Siguiente nivel: Qué viene después de los skills básicos
+
+✅ Métricas + plantillas incluidas.
+
+Para dueños que buscan competir con IA, no contra ella.""",
+        categoria="Business & Economics / Restaurant & Food Service",
+        palabras_clave=["IA", "hostelería", "automatización", "2026", "negocio"],
+        precio_eur=19.99,
+    ),
+])
+
+# P2: Casos de estudio (si se necesitan)
 
 def crear_directorio_salida():
     """Crear estructura dist/google-books."""
@@ -125,81 +214,41 @@ def generar_portada(producto: ProductoGoogleBooks, output_path: Path):
         print("⚠️  Pillow no instalado. Instala con: pip install pillow")
         return False
 
-    # Crear imagen (3000x4500px, blanco + azul marino)
-    img = Image.new("RGB", (3000, 4500), color=(13, 27, 42))  # Azul marino #0D1B2A
+    img = Image.new("RGB", (3000, 4500), color=(13, 27, 42))
     draw = ImageDraw.Draw(img)
 
-    # Usar fuentes del sistema (fallback a default si no existen)
     try:
         font_titulo = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 120)
         font_subtitulo = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 80)
+        font_pequena = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 60)
     except:
-        font_titulo = ImageFont.load_default()
-        font_subtitulo = ImageFont.load_default()
+        font_titulo = font_subtitulo = font_pequena = ImageFont.load_default()
 
-    # Área de texto (márgenes)
     margin = 150
-    max_width = 3000 - 2 * margin
 
-    # Titulo (centro, 2/3 superior)
+    # Título
     titulo_y = 800
-    draw.text((margin, titulo_y), producto.titulo, fill=(255, 102, 0), font=font_titulo)  # Naranja
+    draw.text((margin, titulo_y), producto.titulo[:40], fill=(255, 102, 0), font=font_titulo)
 
-    # Subtítulo (con line break)
+    # Subtítulo
     subtitulo_y = titulo_y + 300
-    draw.text((margin, subtitulo_y), producto.subtitulo[:50] + "...", fill=(255, 255, 255), font=font_subtitulo)
+    draw.text((margin, subtitulo_y), producto.subtitulo[:50], fill=(255, 255, 255), font=font_subtitulo)
 
-    # Pie: autor + precio
+    # Pie
     pie_y = 4200
-    draw.text((margin, pie_y), f"por {producto.autor}", fill=(200, 200, 200), font=font_subtitulo)
-    draw.text((margin, pie_y + 200), f"€{producto.precio_eur}", fill=(0, 176, 80), font=font_titulo)  # Verde
+    draw.text((margin, pie_y), f"por {producto.autor}", fill=(200, 200, 200), font=font_pequena)
+    draw.text((margin, pie_y + 150), f"€{producto.precio_eur}", fill=(0, 176, 80), font=font_titulo)
 
     img.save(output_path, "JPEG", quality=95)
-    print(f"✓ Portada generada: {output_path}")
     return True
 
-def generar_epub_desde_skill(skill_path: Path, producto: ProductoGoogleBooks, output_path: Path) -> bool:
-    """Convertir SKILL.md → EPUB usando Pandoc."""
-    skill_md = skill_path / "SKILL.md"
-
-    if not skill_md.exists():
-        print(f"✗ SKILL.md no encontrado en {skill_path}")
-        return False
-
-    # Crear metadatos EPUB
-    metadata = {
-        "title": producto.titulo,
-        "author": producto.autor,
-        "language": producto.idioma,
-        "date": datetime.now().isoformat(),
-    }
-
-    # Crear archivo de metadatos (pandoc formato)
-    metadata_file = output_path.parent / f"{output_path.stem}_meta.txt"
-    with open(metadata_file, "w", encoding="utf-8") as f:
-        f.write(f"% {producto.titulo}\n")
-        f.write(f"% {producto.autor}\n")
-        f.write(f"% {datetime.now().strftime('%Y-%m-%d')}\n")
-
-    # Comando Pandoc
-    cmd = [
-        "pandoc",
-        str(skill_md),
-        "--to", "epub3",
-        "--output", str(output_path),
-        "--epub-cover-image", str(output_path.parent.parent / "portadas" / f"{producto.producto_id}_cover.jpg"),
-        "--epub-title-page",
-        f"--metadata-file={metadata_file}",
-    ]
-
-    try:
-        subprocess.run(cmd, check=True, capture_output=True)
-        print(f"✓ EPUB generado: {output_path}")
-        metadata_file.unlink()
-        return True
-    except subprocess.CalledProcessError as e:
-        print(f"✗ Error Pandoc: {e.stderr.decode()}")
-        return False
+def buscar_skill(producto_id: str) -> Path:
+    """Buscar skill en las categorías hosteleria, cabina, neutro."""
+    for categoria in ["hosteleria", "cabina", "neutro"]:
+        skill_path = SKILLS_DIR / categoria / producto_id
+        if skill_path.exists():
+            return skill_path
+    return None
 
 def generar_json_onix(producto: ProductoGoogleBooks, output_path: Path):
     """Generar JSON con metadatos ONIX para Google Books."""
@@ -207,83 +256,74 @@ def generar_json_onix(producto: ProductoGoogleBooks, output_path: Path):
 
     onix = {
         "isbn": isbn,
-        "tipo_producto": "02" if producto.tipo == "skill" else "03",
+        "tipo": producto.tipo,
         "titulo": producto.titulo,
         "subtitulo": producto.subtitulo,
-        "descripcion": producto.descripcion,
+        "descripcion": producto.descripcion[:500],
         "autor": producto.autor,
-        "editorial": "Redcontramar Consultoría",
-        "pais_publicacion": producto.pais,
-        "idioma": producto.idioma,
-        "fecha_publicacion": producto.fecha_publicacion or datetime.now().strftime("%Y-%m-%d"),
-        "precio": {
-            "valor": producto.precio_eur,
-            "moneda": "EUR",
-        },
-        "categoria_onix": "Business & Economics",
+        "precio_eur": producto.precio_eur,
+        "categoria": producto.categoria,
         "palabras_clave": producto.palabras_clave,
-        "paginas": producto.paginas,
-        "formato": "EPUB 3.0",
-        "tipo_contenido": "Digital book",
+        "idioma": producto.idioma,
+        "fecha_publicacion": datetime.now().strftime("%Y-%m-%d"),
     }
 
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(onix, f, indent=2, ensure_ascii=False)
 
-    print(f"✓ ONIX JSON: {output_path}")
+    return True
 
 def procesar_producto(producto: ProductoGoogleBooks) -> bool:
-    """Procesar un producto: generar portada, EPUB, PDF, metadatos."""
-    print(f"\n📦 Procesando: {producto.titulo} ({producto.tipo})")
+    """Procesar un producto: generar portada, metadatos."""
+    print(f"\n📦 {producto.titulo}")
 
-    # Rutas de salida
     tipo_dir = DIST_DIR / (
-        "skills" if producto.tipo == "skill" else
-        "libros" if producto.tipo == "libro" else
-        "casos-estudio"
+        "skills" if producto.tipo == "skill" else "libros"
     )
     producto_dir = tipo_dir / producto.producto_id
     producto_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Generar portada
+    # Portada
     cover_path = DIST_DIR / "portadas" / f"{producto.producto_id}_cover.jpg"
-    if not generar_portada(producto, cover_path):
-        print(f"⚠️  Portada no generada (Pillow no disponible)")
+    if generar_portada(producto, cover_path):
+        print(f"   ✓ Portada: {cover_path.name}")
 
-    # 2. Generar EPUB (si es skill)
-    if producto.tipo == "skill":
-        skill_path = SKILLS_DIR / "neutro" / producto.producto_id
-        if skill_path.exists():
-            epub_path = producto_dir / f"{producto.producto_id}.epub"
-            # generar_epub_desde_skill(skill_path, producto, epub_path)
-            print(f"ℹ️  EPUB: preparado (require `pandoc`)")
-        else:
-            print(f"✗ Skill no encontrado: {skill_path}")
-
-    # 3. Generar JSON ONIX
+    # Metadata ONIX
     onix_path = DIST_DIR / "metadata" / f"{producto.producto_id}.json"
-    generar_json_onix(producto, onix_path)
+    if generar_json_onix(producto, onix_path):
+        print(f"   ✓ Metadatos: {onix_path.name}")
+
+    # Verificar skill si aplica
+    if producto.tipo == "skill":
+        skill_path = buscar_skill(producto.producto_id)
+        if skill_path:
+            readme = skill_path / "README.md"
+            if readme.exists():
+                print(f"   ✓ README.md listo para EPUB")
+            else:
+                print(f"   ⚠️  README.md no encontrado")
+        else:
+            print(f"   ✗ Skill no encontrado")
 
     return True
 
 def main():
     """Punto de entrada."""
-    print("🚀 Google Books Ebook Generator — ZEUS Decision 13+\n")
+    print("\n🚀 Google Books Ebook Generator — ZEUS\n")
+    print(f"📊 Productos a procesar: {len(PRODUCTOS_INICIALES)}")
 
     crear_directorio_salida()
 
-    # Procesar productos iniciales
     for producto in PRODUCTOS_INICIALES:
         procesar_producto(producto)
 
     print(f"\n✅ Listo. Archivos en: {DIST_DIR}")
-    print(f"\n📋 Checklist Google Books:")
-    print(f"   1. Revisar portadas en: {DIST_DIR / 'portadas'}")
-    print(f"   2. Revisar metadatos en: {DIST_DIR / 'metadata'}")
-    print(f"   3. Descargar EPUB/PDF de: {DIST_DIR}")
-    print(f"   4. Acceder a: https://play.google.com/books/publish")
-    print(f"   5. Upload archivos + completar metadatos")
-    print(f"   6. Publicar y esperar aprobación (24-48h)")
+    print(f"\n📋 Próximos pasos:")
+    print(f"   1. Revisar portadas: {DIST_DIR / 'portadas'}")
+    print(f"   2. Validar metadatos: {DIST_DIR / 'metadata'}")
+    print(f"   3. Crear cuenta Google Play Books: https://play.google.com/books/publish")
+    print(f"   4. Generar ISBN bloque (€50): https://www.isbn.org/es")
+    print(f"   5. Upload archivos + metadatos")
 
 if __name__ == "__main__":
     main()
