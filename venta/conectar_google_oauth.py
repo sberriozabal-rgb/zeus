@@ -52,17 +52,18 @@ class OAuth2Handler(BaseHTTPRequestHandler):
             if 'code' in query:
                 OAuth2Handler.auth_code = query['code'][0]
                 self.send_response(200)
-                self.send_header('Content-type', 'text/html')
+                self.send_header('Content-type', 'text/html; charset=utf-8')
                 self.end_headers()
-                self.wfile.write(b"""
+                html = """
                     <html>
                         <body style="font-family: Arial; text-align: center; padding: 50px;">
-                            <h1>✅ Autorización exitosa</h1>
+                            <h1>Autorizacion exitosa</h1>
                             <p>Ya puedes cerrar este navegador.</p>
                             <p>Volviendo a la terminal...</p>
                         </body>
                     </html>
-                """)
+                """
+                self.wfile.write(html.encode('utf-8'))
             else:
                 self.send_response(400)
                 self.end_headers()
