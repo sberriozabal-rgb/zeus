@@ -57,11 +57,18 @@ def cargar_metadata(producto):
     return {}
 
 def iniciar_driver():
-    """Iniciar Selenium Chrome."""
+    """Iniciar Selenium Chrome con perfil de usuario existente."""
     chrome_options = Options()
     chrome_options.add_argument("--no-sandbox")
     chrome_options.add_argument("--disable-dev-shm-usage")
-    # Reutilizar sesión existente (no headless para ver progreso)
+
+    # CLAVE: Usar perfil de Chrome existente (reutiliza login)
+    import os
+    home = os.path.expanduser("~")
+    profile_path = f"{home}/Library/Application Support/Google/Chrome/Default"
+    chrome_options.add_argument(f"user-data-dir={home}/Library/Application Support/Google/Chrome")
+    chrome_options.add_argument("profile-directory=Default")
+
     return webdriver.Chrome(options=chrome_options)
 
 def esperar_elemento(driver, by, value, timeout=10):
