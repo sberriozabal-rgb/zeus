@@ -68,7 +68,7 @@ dist/google-books/
 
 1. **Acceso a Google Play Books Partner Center**
    - URL: https://play.google.com/books/publish
-   - Usar cuenta: sergio@redcontramar.com
+   - Usar cuenta: sberriozabal@gmail.com
    - Verificación: Código de confirmación por email
    - Validar teléfono y datos fiscales
 
